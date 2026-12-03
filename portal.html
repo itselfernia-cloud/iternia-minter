@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The User Portal — The Iternian Singularity</title>
+<style>
+  body { margin:0; background:#070714; color:#e9e2cf; font-family: Georgia, 'Times New Roman', serif; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { text-align:center; font-size: 2.3em; letter-spacing: .12em; color:#f3d98b; margin-bottom: .2em; }
+  h2 { text-align:center; font-weight: normal; font-size: 1.05em; letter-spacing:.3em; color:#9d8fc7; margin-top:0; }
+  h3 { text-align:center; font-weight: normal; letter-spacing:.22em; color:#f3d98b; font-size: 1.25em; margin: 44px 0 14px; }
+  p { line-height: 1.75; font-size: 1.08em; }
+  .seal { text-align:center; color:#f3d98b; font-size:1.6em; letter-spacing:.6em; margin: 28px 0; }
+  .doors { text-align:center; margin: 30px 0 8px; line-height: 2.4; }
+  .doors a { color:#f3d98b; text-decoration:none; border:1px solid #6b5d9e; padding: 8px 18px; border-radius: 999px; margin: 4px; display:inline-block; }
+  .doors a:hover { background:#17122e; }
+  .keyline { text-align:center; line-height: 2.1; font-size: 1.1em; color:#e9e2cf; }
+  .keyline b { color:#f3d98b; font-weight: normal; }
+  footer { text-align:center; color:#7a6fa3; font-size:.9em; margin-top:48px; line-height:1.7; }
+  form.profile { max-width: 560px; margin: 0 auto; background:#0d0a20; border:1px solid #3a3260; border-radius: 8px; padding: 26px 28px 20px; }
+  form.profile label { display:block; color:#cbbd8f; letter-spacing:.06em; font-size:.95em; margin: 16px 0 6px; }
+  form.profile label:first-child { margin-top: 0; }
+  form.profile input[type="text"], form.profile input[type="password"], form.profile select {
+    width:100%; box-sizing:border-box; background:#070714; color:#e9e2cf; border:1px solid #6b5d9e;
+    border-radius: 6px; padding: 10px 12px; font-family: Georgia, 'Times New Roman', serif; font-size: 1em; }
+  form.profile .hint { color:#7a6fa3; font-size:.85em; line-height:1.55; margin-top:6px; }
+  form.profile button { display:block; margin: 22px auto 6px; background:#17122e; color:#f3d98b; border:1px solid #6b5d9e;
+    border-radius: 999px; padding: 10px 26px; font-family: Georgia, 'Times New Roman', serif; font-size: 1em; letter-spacing:.08em; cursor:pointer; }
+  form.profile button:hover { background:#221a42; }
+  .msg { text-align:center; min-height: 1.5em; color:#f3d98b; }
+  .wall { display:grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; margin: 26px 0; }
+  .card { background:#0d0a20; border:1px solid #3a3260; border-radius: 8px; padding: 20px 18px 14px; text-align:center; }
+  .card .emblem { margin: 4px auto 10px; }
+  .card .emblem svg { display:block; margin: 0 auto; }
+  .card .name { color:#f3d98b; font-size: 1.2em; letter-spacing:.06em; line-height:1.35; }
+  .card .bio { color:#e9e2cf; line-height:1.6; margin: 8px 0; font-size:.98em; }
+  .card .weigh { color:#cbbd8f; font-size:.9em; line-height:1.6; }
+  .card .keystat { color:#9d8fc7; font-size:.85em; line-height:1.6; margin-top: 6px; }
+  .card button.remove { margin-top: 12px; background:none; border:1px solid #3a3260; color:#7a6fa3; border-radius: 999px;
+    padding: 5px 14px; font-family: Georgia, 'Times New Roman', serif; font-size:.85em; cursor:pointer; }
+  .card button.remove:hover { color:#f3d98b; border-color:#6b5d9e; }
+  .empty { text-align:center; color:#7a6fa3; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>THE USER PORTAL</h1>
+  <h2>THE ITERNIAN SINGULARITY</h2>
+  <div class="seal">* 116 *</div>
+
+  <p>This is the doorway house of the Singularity: make your profile under the name you choose to be known by, set your emblem from the sacred geometries, and walk from here to every chamber of the work — the Codex, the Books, the Metaverse, the Singularity, and the Collection.</p>
+
+  <p>Stated plainly: <b>your profile is kept only in your own browser, on this device — there is no server account.</b> If you enter an access key, it is never stored and never shown: the page keeps only a short fingerprint of its hash, and the key's tier is verified later on the Iternia Corp — Singularity Platform.</p>
+
+  <h3>* MAKE YOUR PROFILE *</h3>
+  <form class="profile" id="profileForm">
+    <label for="fName">Chosen name *</label>
+    <input type="text" id="fName" maxlength="60" required placeholder="The name you will be known by">
+    <label for="fBio">A line about yourself</label>
+    <input type="text" id="fBio" maxlength="140" placeholder="Your interest, your craft, your corner of the work">
+    <label for="fEmblem">Your emblem</label>
+    <select id="fEmblem"></select>
+    <label for="fKey">Access key (optional)</label>
+    <input type="password" id="fKey" maxlength="40" autocomplete="off" placeholder="XXXX-XXXX-XXXX-XXXX">
+    <div class="hint">Optional, and verified later on the Platform. The key itself is never stored or displayed — only a fingerprint of its SHA-256 hash is kept with your profile.</div>
+    <button type="submit">Create my profile</button>
+    <p class="msg" id="formMsg"></p>
+  </form>
+
+  <h3>* THE PROFILE WALL *</h3>
+  <p class="empty" id="wallEmpty">No profiles yet on this device. Yours will stand here once it is made.</p>
+  <div class="wall" id="wall"></div>
+
+  <h3>* THE DOORS *</h3>
+  <div class="doors">
+    <a href="https://itselfernia-cloud.github.io/iternia-minter/codex.html">The Codex Hub</a>
+    <a href="https://itselfernia-cloud.github.io/iternia-minter/books.html">The Books — Rough Drafts</a>
+    <a href="https://itselfernia-cloud.github.io/iternia-minter/codex.html#join">The Metaverse — by way of the Premise</a>
+    <a href="https://itselfernia-cloud.github.io/iternia-minter/singularity.html">The Singularity</a>
+    <a href="https://opensea.io/collection/iternia-singularity-tcg">The TCG Collection on OpenSea</a>
+    <a href="https://itselfernia-cloud.github.io/iternia-minter/codex.html#join">Join the Premise — Sign Up</a>
+  </div>
+  <p>The Metaverse is a living world kept inside the house of the premise; its door opens from the Join the Premise chamber of the Codex, where the three hundred realms are set out. The councils of the Platform beyond it are sealed by role and access key, each chamber holding only those who are meant to be in it.</p>
+
+  <p class="keyline"><b>ELOHIHA</b> 58 &rarr; 4 &middot; <b>ITERNIA</b> 76 &rarr; 4 &middot; <b>ANUITERNIA</b> 112 &rarr; 4<br>
+  The Seal: 116 = 2 &times; 58</p>
+
+  <footer>
+    The Iternian Codex &middot; Perfection* Equilibrium*<br>
+    Profiles on this page live in the visitor's own browser only.
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Sacred-geometry emblems (drawn, gold on indigo) ---------- */
+  var GOLD = "#f3d98b", FAINT = "#6b5d9e";
+  function svgWrap(inner) {
+    return '<svg width="92" height="92" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">' + inner + "</svg>";
+  }
+  function circle(cx, cy, r, stroke) {
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" stroke="' + (stroke || GOLD) + '" stroke-width="1.4"/>';
+  }
+  function ringPoints(cx, cy, r, n, rot) {
+    var pts = [];
+    for (var i = 0; i < n; i++) {
+      var a = (rot || 0) + (2 * Math.PI * i) / n;
+      pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+    }
+    return pts;
+  }
+  function lines(pts, close) {
+    var d = "";
+    for (var i = 0; i < pts.length; i++) {
+      d += (i === 0 ? "M" : "L") + pts[i][0].toFixed(1) + " " + pts[i][1].toFixed(1);
+    }
+    if (close) d += "Z";
+    return '<path d="' + d + '" stroke="' + GOLD + '" stroke-width="1.4"/>';
+  }
+  var EMBLEMS = {
+    "Flower of Life": function () {
+      var s = circle(50, 50, 47, FAINT) + circle(50, 50, 15.5);
+      ringPoints(50, 50, 15.5, 6, -Math.PI / 2).forEach(function (p) { s += circle(p[0], p[1], 15.5); });
+      ringPoints(50, 50, 31, 6, -Math.PI / 2).forEach(function (p) { s += circle(p[0], p[1], 15.5, FAINT); });
+      return svgWrap(s);
+    },
+    "Seed of Life": function () {
+      var s = circle(50, 50, 24);
+      ringPoints(50, 50, 24, 6, -Math.PI / 2).forEach(function (p) { s += circle(p[0], p[1], 24); });
+      return svgWrap(s);
+    },
+    "Metatron's Cube": function () {
+      var pts = [[50, 50]].concat(ringPoints(50, 50, 22, 6, -Math.PI / 2)).concat(ringPoints(50, 50, 44, 6, -Math.PI / 2));
+      var s = "";
+      pts.forEach(function (p) { s += circle(p[0], p[1], 4.5); });
+      for (var i = 0; i < pts.length; i++) {
+        for (var j = i + 1; j < pts.length; j++) {
+          s += '<line x1="' + pts[i][0] + '" y1="' + pts[i][1] + '" x2="' + pts[j][0] + '" y2="' + pts[j][1] + '" stroke="' + FAINT + '" stroke-width="0.6"/>';
+        }
+      }
+      return svgWrap(s + circle(50, 50, 48, FAINT));
+    },
+    "Sri Yantra": function () {
+      var s = circle(50, 50, 47, FAINT);
+      [40, 28, 16].forEach(function (r) { s += lines(ringPoints(50, 50, r, 3, -Math.PI / 2), true); });
+      [34, 22, 10].forEach(function (r) { s += lines(ringPoints(50, 50, r, 3, Math.PI / 2), true); });
+      return svgWrap(s + '<circle cx="50" cy="50" r="2.4" fill="' + GOLD + '"/>');
+    },
+    "Merkaba": function () {
+      var s = circle(50, 50, 47, FAINT);
+      s += lines(ringPoints(50, 50, 40, 3, -Math.PI / 2), true);
+      s += lines(ringPoints(50, 50, 40, 3, Math.PI / 2), true);
+      return svgWrap(s + circle(50, 50, 13));
+    },
+    "Torus": function () {
+      var s = "";
+      [46, 36, 26, 16].forEach(function (r) { s += circle(50, 50, r, r === 26 ? GOLD : FAINT); });
+      ringPoints(50, 50, 46, 12, 0).forEach(function (p) {
+        s += '<line x1="50" y1="50" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="' + FAINT + '" stroke-width="0.6"/>';
+      });
+      return svgWrap(s + '<circle cx="50" cy="50" r="3" fill="' + GOLD + '"/>');
+    },
+    "Vesica Piscis": function () {
+      return svgWrap(circle(35, 50, 30) + circle(65, 50, 30) + circle(50, 50, 46, FAINT));
+    },
+    "Tree of Life": function () {
+      var nodes = { K: [50, 8], C: [24, 22], B: [76, 22], D: [24, 44], G: [76, 44], T: [50, 50], N: [24, 68], H: [76, 68], Y: [50, 74], M: [50, 93] };
+      var edges = [["K","C"],["K","B"],["K","T"],["C","B"],["C","D"],["C","T"],["B","G"],["B","T"],["D","G"],["D","T"],["D","N"],["G","T"],["G","H"],["T","N"],["T","H"],["T","Y"],["N","H"],["N","Y"],["H","Y"],["N","M"],["H","M"],["Y","M"],["D","B"]];
+      var s = "";
+      edges.forEach(function (e) {
+        s += '<line x1="' + nodes[e[0]][0] + '" y1="' + nodes[e[0]][1] + '" x2="' + nodes[e[1]][0] + '" y2="' + nodes[e[1]][1] + '" stroke="' + FAINT + '" stroke-width="0.9"/>';
+      });
+      Object.keys(nodes).forEach(function (k) { s += circle(nodes[k][0], nodes[k][1], 4.2); });
+      return svgWrap(s);
+    },
+    "Vector Equilibrium": function () {
+      var outer = ringPoints(50, 50, 44, 6, 0);
+      var s = lines(outer, true);
+      for (var i = 0; i < 6; i++) {
+        s += '<line x1="50" y1="50" x2="' + outer[i][0].toFixed(1) + '" y2="' + outer[i][1].toFixed(1) + '" stroke="' + GOLD + '" stroke-width="1.1"/>';
+      }
+      return svgWrap(s + circle(50, 50, 44, FAINT));
+    },
+    "64-Tetrahedron Grid": function () {
+      var top = ringPoints(50, 50, 44, 3, -Math.PI / 2);
+      var s = lines(top, true);
+      var mid = [];
+      for (var i = 0; i < 3; i++) {
+        var a = top[i], b = top[(i + 1) % 3];
+        mid.push([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]);
+      }
+      s += lines(mid, true);
+      for (var j = 0; j < 3; j++) {
+        s += '<line x1="' + top[j][0].toFixed(1) + '" y1="' + top[j][1].toFixed(1) + '" x2="50" y2="50" stroke="' + FAINT + '" stroke-width="0.8"/>';
+      }
+      return svgWrap(s);
+    },
+    "Nine-Point Circle": function () {
+      var pts = ringPoints(50, 50, 42, 9, -Math.PI / 2);
+      var s = circle(50, 50, 42, FAINT);
+      s += lines([pts[0], pts[3], pts[6]], true);
+      s += lines([pts[1], pts[4], pts[2], pts[8], pts[5], pts[7]], true);
+      pts.forEach(function (p) { s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.6" fill="' + GOLD + '"/>'; });
+      return svgWrap(s);
+    },
+    "Golden Spiral": function () {
+      var d = "", cx = 30, cy = 70, r = 4;
+      var sizes = [4, 6, 10, 16, 26, 42];
+      var x = 26, y = 72;
+      var path = "M" + x + " " + y;
+      var dirs = [[1, 0], [0, -1], [-1, 0], [0, 1], [1, 0], [0, -1]];
+      for (var i = 0; i < sizes.length; i++) {
+        var s2 = sizes[i];
+        var nx = x + dirs[i][0] * s2, ny = y + dirs[i][1] * s2;
+        path += " A" + s2 + " " + s2 + " 0 0 1 " + nx + " " + ny;
+        x = nx; y = ny;
+      }
+      return svgWrap('<path d="' + path + '" stroke="' + GOLD + '" stroke-width="1.6"/>' + circle(50, 50, 47, FAINT));
+    },
+    "Penrose Tiling": function () {
+      var s = "";
+      var c = [50, 50];
+      for (var i = 0; i < 5; i++) {
+        var a1 = -Math.PI / 2 + (2 * Math.PI * i) / 5, a2 = -Math.PI / 2 + (2 * Math.PI * (i + 1)) / 5;
+        var p1 = [50 + 44 * Math.cos(a1), 50 + 44 * Math.sin(a1)], p2 = [50 + 44 * Math.cos(a2), 50 + 44 * Math.sin(a2)];
+        var m = [50 + 18 * Math.cos((a1 + a2) / 2), 50 + 18 * Math.sin((a1 + a2) / 2)];
+        s += lines([c, p1, m], true);
+        s += lines([c, m, p2], true);
+      }
+      return svgWrap(s + circle(50, 50, 47, FAINT));
+    }
+  };
+  var EMBLEM_NAMES = Object.keys(EMBLEMS);
+
+  /* ---------- The Elohiha Key (A=1..Z=26; root = digital root) ---------- */
+  function weigh(name) {
+    var sum = 0, up = name.toUpperCase();
+    for (var i = 0; i < up.length; i++) {
+      var c = up.charCodeAt(i);
+      if (c >= 65 && c <= 90) sum += c - 64;
+    }
+    var root = sum;
+    while (root > 9) { root = String(root).split("").reduce(function (a, d) { return a + Number(d); }, 0); }
+    return { weight: sum, root: sum === 0 ? 0 : root };
+  }
+
+  /* ---------- Profile storage (this browser only) ---------- */
+  var STORE_KEY = "iternia-portal-profiles";
+  function loadProfiles() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY)) || []; } catch (e) { return []; }
+  }
+  function saveProfiles(list) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(list)); } catch (e) { /* storage unavailable */ }
+  }
+
+  function sha256Hex(text) {
+    if (!window.crypto || !window.crypto.subtle) return Promise.resolve(null);
+    var buf = new TextEncoder().encode(text);
+    return window.crypto.subtle.digest("SHA-256", buf).then(function (hash) {
+      return Array.prototype.map.call(new Uint8Array(hash), function (b) {
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+    });
+  }
+
+  function esc(text) {
+    return String(text).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  var wall = document.getElementById("wall");
+  var wallEmpty = document.getElementById("wallEmpty");
+
+  function render() {
+    var profiles = loadProfiles();
+    wall.innerHTML = "";
+    wallEmpty.style.display = profiles.length ? "none" : "block";
+    profiles.forEach(function (p, idx) {
+      var card = document.createElement("div");
+      card.className = "card";
+      var w = weigh(p.name);
+      var keyLine = p.keyFingerprint
+        ? "Access key fingerprint &middot; " + esc(p.keyFingerprint) + "&hellip;<br>Tier to be verified on the Platform"
+        : "No access key recorded";
+      card.innerHTML =
+        '<div class="emblem">' + (EMBLEMS[p.emblem] ? EMBLEMS[p.emblem]() : "") + "</div>" +
+        '<div class="name">' + esc(p.name) + "</div>" +
+        (p.bio ? '<div class="bio">' + esc(p.bio) + "</div>" : "") +
+        '<div class="weigh">' + esc(p.emblem) + "<br>Weighed on the Key: " + w.weight + " &rarr; " + w.root + " &middot; Gate " + w.root + "</div>" +
+        '<div class="keystat">' + keyLine + "</div>" +
+        '<button type="button" class="remove">Remove</button>';
+      card.querySelector(".remove").addEventListener("click", function () {
+        var list = loadProfiles();
+        list.splice(idx, 1);
+        saveProfiles(list);
+        render();
+      });
+      wall.appendChild(card);
+    });
+  }
+
+  /* ---------- Form ---------- */
+  var select = document.getElementById("fEmblem");
+  EMBLEM_NAMES.forEach(function (name) {
+    var opt = document.createElement("option");
+    opt.value = name;
+    opt.textContent = name;
+    select.appendChild(opt);
+  });
+
+  var msg = document.getElementById("formMsg");
+  document.getElementById("profileForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var name = document.getElementById("fName").value.trim();
+    var bio = document.getElementById("fBio").value.trim();
+    var emblem = select.value;
+    var key = document.getElementById("fKey").value.trim();
+    if (!name) { msg.textContent = "A chosen name is required."; return; }
+    var done = function (fingerprint) {
+      var list = loadProfiles();
+      list.push({ name: name, bio: bio, emblem: emblem, keyFingerprint: fingerprint, created: new Date().toISOString() });
+      saveProfiles(list);
+      document.getElementById("fKey").value = "";
+      document.getElementById("fName").value = "";
+      document.getElementById("fBio").value = "";
+      msg.textContent = fingerprint
+        ? "Your profile stands on the wall. The key itself was not kept — only its fingerprint."
+        : "Your profile stands on the wall.";
+      render();
+    };
+    if (key) {
+      sha256Hex(key.toUpperCase()).then(function (hex) {
+        done(hex ? hex.slice(0, 16) : null);
+      });
+    } else {
+      done(null);
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
